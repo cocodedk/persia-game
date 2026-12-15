@@ -1,0 +1,20 @@
+/* The about text under the game (index.html, section.about): plain words for a first-time visitor, and for search
+   engines. It sits below the first screen, so it is read by scrolling; while a level plays it is not shown, and
+   the page has nothing to scroll. Sizes are in em from a fixed px size, because the page's rem follows the game's
+   96 x 54 rem world and gets tiny in a narrow window. */
+.about {
+  box-sizing: border-box; max-width: 44em; margin: 0 auto; padding: 3.5em 1.5em 4em;
+  font-size: 18px; line-height: 1.6; color: var(--ink-dim); user-select: text;
+  border-top: 1px solid var(--line);
+}
+body.playing .about { display: none; }
+.about h2, .about h3 { margin: 0 0 0.6em; font-family: var(--display); font-stretch: condensed; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink); }
+.about h2 { font-size: 2em; font-weight: 900; }
+.about h3 { margin-top: 1.6em; font-size: 1.2em; font-weight: 800; }
+.about p, .about ul { margin: 0 0 1em; }
+.about ul { padding-left: 1.3em; }
+.about li { margin-bottom: 0.4em; }
+.about strong { color: var(--ink); }
+.about a { color: var(--gold); text-underline-offset: 0.2em; }
+.about a:hover, .about a:focus-visible { color: var(--hot); }

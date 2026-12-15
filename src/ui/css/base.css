@@ -16,13 +16,17 @@
   --display: "PackDigits", "Bahnschrift", "DejaVu Sans Condensed", "Liberation Sans Narrow", "Arial Narrow", system-ui, sans-serif;
   color-scheme: dark;
 }
-html { font-size: min(calc(100vh / 54), calc(100vw / 96)); }
-html, body { margin: 0; height: 100%; background: #05060b; overflow: hidden; }
+html { font-size: min(calc(100vh / 54), calc(100vw / 96)); overflow-x: hidden; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; } /* a scrollbar would narrow the 100vw stage; the wheel still scrolls */
+html, body { margin: 0; background: #05060b; }
+/* The game fills the first screen. The about text (about.css) sits below it and is gone while a level plays,
+   so the page cannot scroll then. */
+#stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
 body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; user-select: none; }
 canvas#game { display: block; width: 100vw; height: 100vh; object-fit: contain; touch-action: none; }
 body.playing canvas#game { cursor: none; }
 
-#ui { position: fixed; inset: 0; pointer-events: none; }
+#ui { position: absolute; inset: 0; pointer-events: none; }
 .screen {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
   justify-content: center; gap: 1.6rem; padding: 3rem; box-sizing: border-box;

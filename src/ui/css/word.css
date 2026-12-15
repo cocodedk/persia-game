@@ -2,7 +2,7 @@
    own colour. The glow is text-shadow in currentColor, so every letter glows its own colour; the dark
    shadow under it keeps the word clear of the fire. #ui comes after #words, so the stage screens
    sit above it, and it never takes the pointer. */
-#words { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#words { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .word-moment {
   position: absolute; translate: -50% -50%; margin: 0; white-space: nowrap; line-height: 1.3; opacity: 0;
   text-shadow: 0 0 0.04em, 0 0 0.2em, 0 0.03em 0.05em rgba(0, 0, 0, 0.9), 0 0 0.5em rgba(0, 0, 0, 0.55);
