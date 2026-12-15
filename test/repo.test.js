@@ -49,6 +49,7 @@ test('the purity check flags real uses and lets prose and identifiers through', 
 const INERT = [
   /<meta (?:name|property)="[^"]*" content="[^"]*">/g,
   /<link rel="canonical" href="[^"]*">/g,
+  /<a href="[^"]*">/g, // a link a click opens: the author's link in the about text
   /<script type="application\/ld\+json">[\s\S]*?<\/script>/g,
 ];
 const LINKS = /\blink\([^,()]*,\s*'[^']*'/g;
@@ -64,7 +65,7 @@ test('index.html and src contain no external URLs', () => {
 
 test('the URL check lets head metadata through and still flags anything the browser would fetch', () => {
   const inert = ['<meta property="og:image" content="https://x.dk/og.png">', '<link rel="canonical" href="https://x.dk/">',
-    '<script type="application/ld+json">{ "url": "https://x.dk/" }</script>'];
+    '<script type="application/ld+json">{ "url": "https://x.dk/" }</script>', '<a href="https://x.dk/">X</a>'];
   for (const html of inert) assert.deepEqual(externalUrls(html, true), [], html);
   const live = ['<script src="https://x.dk/a.js"></script>', '<link rel="stylesheet" href="https://x.dk/a.css">',
     '<link rel="icon" href="http://x.dk/f.svg">', '<meta http-equiv="refresh" content="0;url=https://x.dk/">',
@@ -83,4 +84,15 @@ test('no file in src or test outside src/data/pack.js contains Arabic-script cha
   for (const f of [...walk(join(root, 'src')), ...walk(join(root, 'test'))]) {
     if (f !== pack) assert.doesNotMatch(readFileSync(f, 'utf8'), /[\u0600-\u06FF]/, f);
   }
+});
+
+// The thin-page fix: index.html carries a static about text a search engine can read without JavaScript,
+// with the author's link, and about.css takes it away while a level plays.
+test('index.html has 150 to 300 words of static about text that links to cocode.dk and hides while playing', () => {
+  const html = readFileSync(join(root, 'index.html'), 'utf8');
+  const about = html.match(/<section class="about"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const words = about.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 150 && words <= 300, `${words} words in the about text`);
+  assert.ok(about.includes('<a href="https://cocode.dk/">'), 'the author link');
+  assert.match(readFileSync(join(root, 'src', 'ui', 'css', 'about.css'), 'utf8'), /body\.playing \.about \{ display: none; \}/);
 });

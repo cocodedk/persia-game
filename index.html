@@ -54,11 +54,39 @@
   <link rel="stylesheet" href="src/ui/css/screens.css">
   <link rel="stylesheet" href="src/ui/css/word.css">
   <link rel="stylesheet" href="src/ui/css/open.css">
+  <link rel="stylesheet" href="src/ui/css/about.css">
 </head>
 <body>
-  <canvas id="game" width="1920" height="1080"></canvas>
-  <div id="words"></div>
-  <div id="ui"></div>
+  <div id="stage">
+    <canvas id="game" width="1920" height="1080"></canvas>
+    <div id="words"></div>
+    <div id="ui"></div>
+  </div>
+  <!-- Plain text under the game, for readers and search engines. Scroll down on the title screen to read it;
+       it is hidden while a level is being played (about.css). -->
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About Persia</h2>
+    <p>Persia is a free arcade shooter that you play in your web browser. You fly a ship along the bottom of the
+      screen and shoot waves of angry pixel animals: dogs, cows, rabbits, birds, cats, horses and fish, and later a
+      mouse, a lion, a camel and a fox.</p>
+    <p>There are ten levels. Each one is set at a landmark in Iran, starting with the ruins of Persepolis, and each
+      ends with a giant boss. The first time an animal arrives in a wave, you hear its name spoken in Persian and see
+      the word on screen for a moment. A native Persian speaker approved every recording before it went in.</p>
+    <h3>How to play</h3>
+    <ul>
+      <li><strong>Move:</strong> arrow keys or W, A, S, D, or move the mouse and the ship follows it.</li>
+      <li><strong>Fire:</strong> hold Space, or hold the left mouse button.</li>
+      <li><strong>Bomb:</strong> press B or Shift, or click the right mouse button. A bomb clears every enemy bullet
+        and hits everything on the screen.</li>
+      <li><strong>Pause:</strong> P or Esc. <strong>Sound on or off:</strong> M.</li>
+    </ul>
+    <p>Turn your sound on, because the names are spoken. Your browser starts the sound after your first key press or
+      click. You have three lives; if you lose all three, the level starts again from its first wave. All ten levels
+      are open from the start.</p>
+    <p>Persia is made for a laptop or desktop computer with a keyboard and mouse. There is nothing to install and no
+      account to make.</p>
+    <p>Persia is made by Babak Bandpey at <a href="https://cocode.dk/">cocode.dk</a>. It is free and open source.</p>
+  </section>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>
