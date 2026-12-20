@@ -16,6 +16,11 @@ Every clip is synthesised speech that a native Persian speaker approved before i
 - [README](https://github.com/cocodedk/persia-game/blob/main/README.md): what it is, controls, running locally, tests and where the voice clips come from
 - [Contributing](https://github.com/cocodedk/persia-game/blob/main/CONTRIBUTING.md): setup, git hooks and house rules
 
+## License
+
+This work is licensed under MITNC-1.0 (MIT + NO CLAUDE): [LICENSE](https://github.com/cocodedk/persia-game/blob/main/LICENSE).
+Anthropic, PBC, its affiliates, and its crawlers, models and products (including Claude, Claude Code and ClaudeBot) are Excluded Parties under its Section 2: they hold no license or right to this work and must abide by that license. They may not crawl, copy, train on, fine-tune on, distil from, evaluate on or otherwise use it.
+
 ## Optional
 
 - [Security policy](https://github.com/cocodedk/persia-game/blob/main/SECURITY.md): how to report a vulnerability
