@@ -71,7 +71,7 @@ There are sixty-eight clips, in `public/audio/`: the eleven animal names, the nu
 
 ## Licences
 
-- The code is under the Apache License 2.0, copyright 2026 Babak Bandpey / Cocode. See [LICENSE](LICENSE).
+- The code is under MITNC-1.0 (MIT + NO CLAUDE), copyright 2026 Babak Bandpey / Cocode. See [LICENSE](LICENSE).
 - The font is Vazirmatn Bold by Saber Rastikerdar, under the SIL Open Font License 1.1. The full text is in [public/fonts/OFL.txt](public/fonts/OFL.txt).
 - For the voice clips, the manifest records the voice model as MIT-licensed and its dataset as CC0.
 
